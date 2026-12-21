@@ -1,5 +1,6 @@
 'use strict';
 
+const { maximumAssignment } = require('./maximumAssignment');
 const { AppError } = require('./errors');
 const MAX_SLOTS = 5;
 const same = (left, right) => typeof left === 'string' && left.trim().toLowerCase() === right;
@@ -26,31 +27,14 @@ function parseSlots(slots) {
     });
 }
 
-// Augmenting paths: a player may move to another slot rather than leave a
-// constrained slot unfilled. Ascending player ID breaks ties deterministically.
+// Ascending player ID breaks ties deterministically.
 function planRoster(slots, players) {
     const ordered = [...players].sort((a, b) => a.id - b.id);
     const candidates = slots.map(({ role, agent }) => ordered.filter((player) =>
         same(player.role, role) && (agent === null || same(player.agent, agent))
     ));
-    const owner = new Map();
-    const assigned = Array(slots.length).fill(null);
-
-    function assign(slotIndex, visited) {
-        for (const player of candidates[slotIndex]) {
-            if (visited.has(player.id)) continue;
-            visited.add(player.id);
-            if (!owner.has(player.id) || assign(owner.get(player.id), visited)) {
-                owner.set(player.id, slotIndex);
-                assigned[slotIndex] = player;
-                return true;
-            }
-        }
-        return false;
-    }
-
-    for (let i = 0; i < slots.length; i++) assign(i, new Set());
-    const filled = owner.size;
+    const assigned = maximumAssignment(candidates);
+    const filled = assigned.filter(Boolean).length;
     return {
         status: filled === slots.length ? 'complete' : 'partial',
         requested: slots.length,

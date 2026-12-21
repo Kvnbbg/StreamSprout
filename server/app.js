@@ -3,6 +3,7 @@ const cors = require('cors');
 const path = require('path');
 const { AppError, errorHandler } = require('./errors');
 const { parseSlots, planRoster } = require('./rosterManifest');
+const { planHandoff } = require('./crewHandoff');
 
 const { GameEngine } = require('./game/GameEngine');
 const { GameStateStore } = require('./game/GameStateStore');
@@ -181,6 +182,11 @@ const createApp = ({ playerRepository, llmClient, logger }) => {
             res.status(200).json(players);
         })
     );
+
+    app.post('/crew/handoff', (req, res) => {
+        const result = planHandoff(req.body);
+        res.set('Cache-Control', 'no-store').status(200).json(result);
+    });
 
     app.post(
         '/roster/manifest',
