@@ -4,6 +4,12 @@
 
 > **Note:** The Java/Spring artifacts (`POM.xml`, `TensorFlowLlmApplication.java`) are experimental and **not wired into the Node build**. The primary stack is Node.js + Express + static HTML/CSS/JS.
 
+## Start here
+
+Start with the Node.js app below. After launching it locally, open [the health check](http://localhost:5000/health) before troubleshooting the interface. Use sample roster data and the optional mock response to try the workflow without an external model call. The Java experiments and payment blueprint are not part of this quick start.
+
+[Browse related projects on the Kvnbbg profile](https://github.com/Kvnbbg).
+
 ## What StreamSprout Delivers
 
 - **Roster management:** create and search VALORANT player profiles.
@@ -87,10 +93,10 @@ Integration tests use an in-memory repository and exercise the Express API route
 
 ## Contributing
 
-1. Fork the repo
-2. Create a feature branch
-3. Commit your changes
-4. Push the branch and open a PR
+1. Check existing issues and PRs before opening a new one.
+2. Describe the affected route or UI action, the expected behavior and, for a bug, the steps to reproduce it.
+3. Keep the change focused, run `npm test` and report what you actually checked.
+4. Open a PR from a feature branch. Use test data and never include a real `.env` file.
 
 ## License
 
