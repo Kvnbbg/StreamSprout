@@ -79,6 +79,19 @@ npm start
 
 Then open `http://localhost:5000` to load the UI served from `public/`.
 
+### 5) Check the local server
+
+With the server running on the default port, run:
+
+```bash
+curl --fail --include http://localhost:5000/health
+```
+
+Expect HTTP `200 OK` and a JSON body of `{"status":"ok"}`. This confirms
+the Express process is listening and its health route responds. To verify
+database access or model availability, test the corresponding roster or
+assistant route with the backend you have configured.
+
 ## API Routes
 
 - `GET /health` → health check.
@@ -105,7 +118,6 @@ Each player is assigned to at most one slot. The planner maximizes filled slots 
 ## Evidence and limits
 
 - [Application entry point](server/index.js), [PostgreSQL schema](valor_db) and [test runner](scripts/test-runner.js) are in this repository.
-- With the local server running, `curl --fail http://localhost:5000/health` checks whether it responds. That does not validate the database or the model provider.
 - The [`players` schema](valor_db) stores records entered into your own database. This repository does not establish a current Riot data feed or publish live scouting statistics. Use data you have permission to process.
 
 ## Testing
