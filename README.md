@@ -1,5 +1,7 @@
 # StreamSprout
 
+[Project map](PROJECT_MAP.md): entry points, change boundaries, interactions and checks.
+
 ## First contribution
 
 [Start with the local health check](https://github.com/Kvnbbg/StreamSprout/issues/50). Document an observed result or report a blocked setup step with the error redacted; no model key is needed to contribute to the guide. [How these projects review contributions](https://github.com/Kvnbbg/kvnbbg/blob/main/CONTRIBUTING.md).
