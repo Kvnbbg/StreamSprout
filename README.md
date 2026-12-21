@@ -1,5 +1,9 @@
 # StreamSprout
 
+## First contribution
+
+[Start with the local health check](https://github.com/Kvnbbg/StreamSprout/issues/50). Document an observed result or report a blocked setup step with the error redacted; no model key is needed to contribute to the guide. [How these projects review contributions](https://github.com/Kvnbbg/kvnbbg/blob/main/CONTRIBUTING.md).
+
 **StreamSprout** is a VALORANT esports command desk that combines roster management, scouting analytics, and an LLM-powered assistant in one Node.js + Express experience. The static frontend (HTML/CSS/JS) lives in `public/`, while the Express API in `server/` powers `/players`, `/search-players`, `/build-team`, and `/ask`.
 
 > **Note:** The Java/Spring artifacts (`POM.xml`, `TensorFlowLlmApplication.java`) are experimental and **not wired into the Node build**. The primary stack is Node.js + Express + static HTML/CSS/JS.
