@@ -100,6 +100,7 @@ assistant route with the backend you have configured.
 - `POST /players` → create a player.
 - `GET /search-players?name=` → search by name.
 - `POST /build-team` → filter by role + agent.
+- `POST /crew/handoff` → propose coverage for simultaneous activities using declared availability and skill IDs.
 - `POST /roster/manifest` → fill up to five role/agent slots from the stored roster without a model call.
 - `POST /ask` → ask the LLM assistant.
 
@@ -114,6 +115,18 @@ curl --fail http://localhost:5000/roster/manifest \
 ```
 
 Each player is assigned to at most one slot. The planner maximizes filled slots and reports gaps as `player: null` with `status: partial`. It never invents players, ranks them by performance, writes the roster or calls a model. It still needs the local Express server and its configured roster store. The in-memory setup works without PostgreSQL but starts empty and loses data on restart.
+
+### Civilian team handoff
+
+For a volunteer shift or workshop, use `POST /crew/handoff` to see which simultaneous activities still need coverage. This local request takes only pseudonymous IDs and declarations; it does not read or write the VALORANT roster and does not call an AI model.
+
+```bash
+curl --fail http://localhost:5000/crew/handoff \
+  -H 'Content-Type: application/json' \
+  -d '{"slots":[{"id":"notes","requires":["record"]},{"id":"review","requires":["record","review"]}],"crew":[{"id":"p1","available":true,"skills":["record","review"]},{"id":"p2","available":true,"skills":["record"]}]}'
+```
+
+Each person can cover at most one slot in the same request. The result distinguishes no declared skill match, an unavailable match, and competition for the same available person. It is a handoff aid, not proof of qualifications or staffing fitness. Use IDs such as `p1`, not names or contact details. If skill coverage ties, the input slot order and sorted crew IDs keep results reproducible.
 
 ## Evidence and limits
 
