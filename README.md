@@ -83,6 +83,12 @@ Then open `http://localhost:5000` to load the UI served from `public/`.
 - `POST /build-team` → filter by role + agent.
 - `POST /ask` → ask the LLM assistant.
 
+## Evidence and limits
+
+- [Application entry point](server/index.js), [PostgreSQL schema](valor_db) and [test runner](scripts/test-runner.js) are in this repository.
+- With the local server running, `curl --fail http://localhost:5000/health` checks whether it responds. That does not validate the database or the model provider.
+- The [`players` schema](valor_db) stores records entered into your own database. This repository does not establish a current Riot data feed or publish live scouting statistics. Use data you have permission to process.
+
 ## Testing
 
 ```bash
