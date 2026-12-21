@@ -87,7 +87,20 @@ Then open `http://localhost:5000` to load the UI served from `public/`.
 - `POST /players` → create a player.
 - `GET /search-players?name=` → search by name.
 - `POST /build-team` → filter by role + agent.
+- `POST /roster/manifest` → fill up to five role/agent slots from the stored roster without a model call.
 - `POST /ask` → ask the LLM assistant.
+
+### Roster continuity mode
+
+With the local server running, use this when Bedrock is unavailable or you want a deterministic result:
+
+```bash
+curl --fail http://localhost:5000/roster/manifest \
+  -H 'Content-Type: application/json' \
+  -d '{"slots":[{"role":"Duelist"},{"role":"Duelist","agent":"Jett"}]}'
+```
+
+Each player is assigned to at most one slot. The planner maximizes filled slots and reports gaps as `player: null` with `status: partial`. It never invents players, ranks them by performance, writes the roster or calls a model. It still needs the local Express server and its configured roster store. The in-memory setup works without PostgreSQL but starts empty and loses data on restart.
 
 ## Evidence and limits
 

@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const path = require('path');
 const { AppError, errorHandler } = require('./errors');
+const { parseSlots, planRoster } = require('./rosterManifest');
 
 const { GameEngine } = require('./game/GameEngine');
 const { GameStateStore } = require('./game/GameStateStore');
@@ -178,6 +179,15 @@ const createApp = ({ playerRepository, llmClient, logger }) => {
             };
             const players = await playerRepository.buildTeam(payload);
             res.status(200).json(players);
+        })
+    );
+
+    app.post(
+        '/roster/manifest',
+        asyncHandler(async (req, res) => {
+            const slots = parseSlots(req.body?.slots);
+            const players = await playerRepository.getAll();
+            res.set('Cache-Control', 'no-store').status(200).json(planRoster(slots, players));
         })
     );
 
